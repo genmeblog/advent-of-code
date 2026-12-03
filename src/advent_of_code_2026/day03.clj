@@ -18,7 +18,7 @@
           [c d] tset
           :let [diff1 (- c a)
                 diff2 (- d b)]
-          :when (and (not (pos? diff1)) ;; only current line or below
+          :when (and (not (neg? diff1)) ;; only current line or below
                      (pos? diff2) ;; only right side, then check clockwise other two
                      (tset [(+ c diff2) (- d diff1)])
                      (tset [(+ a diff2) (- b diff1)]))]
@@ -46,7 +46,7 @@
                            diff2 (- d b)
                            t3 [(+ c diff2) (- d diff1)]
                            t4 [(+ a diff2) (- b diff1)]]
-                     :when (and (not (pos? diff1)) (pos? diff2)
+                     :when (and (not (neg? diff1)) (pos? diff2)
                                 (tset t3) (tset t4))]
                (c2d/path canv [t1 t2 t3 t4] true)))
            (c2d/save canv "images/advent_of_code_2026/day03.png")))
