@@ -48,5 +48,5 @@
                   t4 [(+ a diff2) (- b diff1)]]
             :when (and (not (pos? diff1)) (pos? diff2)
                        (tset t3) (tset t4))]
-      (c2d/path canv [t1 t2 t3 t4] true true)))
+      (c2d/path canv [t1 t2 t3 t4] true)))
   (c2d/save canv "images/advent_of_code_2026/day03.png"))
