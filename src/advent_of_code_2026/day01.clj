@@ -12,8 +12,8 @@
        (map first)
        (apply *)))
 
-(find-sorted data >)
+(def part-1 (find-sorted data >))
 ;; => 165807936
 
-(find-sorted data <)
+(def part-2 (find-sorted data <))
 ;; => 302342992

@@ -92,9 +92,8 @@
       (c2d/set-color c :yellow)
       (doseq [[col row] (:sands data)]
         (c2d/crect c (* size col) (* size row) size- size-))
-      (c2d/save c (str "images/advent_of_code_2022/day14" suffix ".jpg"))
+      #_(c2d/save c (str "images/advent_of_code_2022/day14" suffix ".jpg"))
       (c2d/show-window {:canvas c}))))
 
-(comment
-  (draw-map (till-falling data) "a")
-  (draw-map (to-the-top data) "b"))
+(draw-map (till-falling data) "a")
+(draw-map (to-the-top data) "b")

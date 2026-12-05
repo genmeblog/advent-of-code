@@ -199,7 +199,6 @@
              (ccw ax ay bx by dx dy))))
 ;;
 
-
 (comment
   (do
     (add-all-data)

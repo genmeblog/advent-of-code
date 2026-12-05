@@ -66,7 +66,7 @@
 (def target1 (comp (partial fuel-burn data dist) int))
 (def target2 (comp (partial fuel-burn data (comp cost dist)) int))
 (defn optimizer [target] 
-  (->> {:bounds [[0 2000]] :N 100}
+  (->> {:bounds [[0 2000]] :N 100 :vector-arg? false}
        (opt/scan-and-minimize :cmaes target)
        (second)
        (int)))

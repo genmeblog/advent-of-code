@@ -64,7 +64,7 @@
       (c2d/set-color c :red)
       (doseq [z (find-id data 9) :let [[x y] (v/mult z 15)]]
         (c2d/ellipse c x y 10 10))
-      (c2d/save c "images/advent_of_code_2024/day10.jpg")
+      #_(c2d/save c "images/advent_of_code_2024/day10.jpg")
       (show-image c))))
 
-(comment (draw-map data))
+(draw-map data)

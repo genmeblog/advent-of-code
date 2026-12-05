@@ -61,20 +61,19 @@
 ;; offset: 13 - vertical, cycle - 101
 ;; offset: 79 - horizontal, cycle - 103
 
-(comment (c2d/show-window {:canvas (c2d/canvas (* 101 5) (* 103 5))
-                           :window-name "Day 14 - Easter Egg"
-                           :draw-fn draw
-                           :fps 10
-                           :draw-state (move 101 103 (+ 13) data)}))
+(c2d/show-window {:canvas (c2d/canvas (* 101 5) (* 103 5))
+                  :window-name "Day 14 - Easter Egg"
+                  :draw-fn draw
+                  :fps 10
+                  :draw-state (move 101 103 (+ 13) data)})
 
 ;; solution
 
 (def part-2 (+ 13 (* 101 70)))
 ;; => 7083
 
-(comment
-  (let [frame (+ 13 (* 101 70))]
-    (c2d/with-canvas-> (c2d/canvas (* 101 5) (* 103 5))
-      (draw-state (move 101 103 frame data))
-      (c2d/save "images/advent_of_code_2024/day14.jpg")
-      (show-image))))
+(let [frame (+ 13 (* 101 70))]
+  (c2d/with-canvas-> (c2d/canvas (* 101 5) (* 103 5))
+    (draw-state (move 101 103 frame data))
+    #_(c2d/save "images/advent_of_code_2024/day14.jpg")
+    (show-image)))

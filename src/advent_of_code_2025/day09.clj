@@ -73,8 +73,7 @@
         (c2d/set-color c :red)
         (c2d/crect c x1 y1 2 2))
       (c2d/set-color c :red)
-      (c2d/save c "images/advent_of_code_2025/day09.png")
+      #_(c2d/save c "images/advent_of_code_2025/day09.png")
       (utls/show-image c))))
 
-(comment
-  (draw-image data))
+(draw-image data)

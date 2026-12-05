@@ -7,14 +7,14 @@
   (let [[cnt n] (str/split t #"\s")]
     [(keyword n) (parse-long cnt)]))
 
-(def selector (juxt :red :green :blue))
+(def rgb-selector (juxt :red :green :blue))
 
 (defn parse-subset [s]
   (->> (str/split s #",\s")
        (map parse-token)
        (into {})
        (merge {:red 0 :green 0 :blue 0})
-       (selector)))
+       (rgb-selector)))
 
 (defn parse-line [l]
   (let [[_ id r] (re-find #"^Game\s(\d+): (.+)" l)

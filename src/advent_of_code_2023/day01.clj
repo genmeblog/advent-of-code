@@ -7,11 +7,11 @@
                 "six" "6" "seven" "7" "eight" "8" "nine" "9"})
 
 (defn get-digit [n] (get substitutes n n))
-(def selector (juxt first last))
+(def first-last-selector (juxt first last))
 
 (defn parse-line  [re l]
   (->> (re-seq re l)
-       (selector)
+       (first-last-selector)
        (map (comp get-digit second))
        (apply str)
        (parse-long)))
